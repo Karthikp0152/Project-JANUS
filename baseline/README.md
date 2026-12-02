@@ -27,7 +27,7 @@ This repository holds the frozen baseline (**B0**, in `aswa/`) and the Milestone
 |---|---|
 | Repository | https://github.com/Karthikp0152/Project-JANUS (all code is in `baseline/`) |
 | Final branch | `main` |
-| Final commit | [`396d423`](https://github.com/Karthikp0152/Project-JANUS/commit/396d423be3b1e557840d0f0183aa4e4c5d57f5a6), the merge of PR [#13](https://github.com/Karthikp0152/Project-JANUS/pull/13); later commits only record this hash and its links |
+| Final commit | [`ce4e4ab`](https://github.com/Karthikp0152/Project-JANUS/commit/ce4e4abc9bbc6141e576bdc3e1a653bda7614367), which adds Janus Live and the multi-step experiment on top of [`396d423`](https://github.com/Karthikp0152/Project-JANUS/commit/396d423be3b1e557840d0f0183aa4e4c5d57f5a6) (the merge of PR [#13](https://github.com/Karthikp0152/Project-JANUS/pull/13)); later commits only record this hash and its links |
 | Results | [`results/summary_3seed.md`](results/summary_3seed.md): seeds 598-600 with 95% intervals. Pilot tables: [`results/`](results/README.md) |
 | Example end-to-end run | [`docs/sections/4-demo.md`](docs/sections/4-demo.md): the real `run_p` run on `heldout-000` |
 
