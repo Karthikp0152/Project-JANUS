@@ -1,0 +1,14 @@
+{
+  "points": [
+    "Safety gates: P had 0 leaks, 0 escapes and 0 unverified deploys in all 90 runs",
+    "Held-out policies: P recall 1.000, block rate 0.995, over-blocking 0.000",
+    "Held-out coverage: B1 1.000, P 0.993, so our +20 point target over B1 is not met",
+    "Seen policies: P blocks 1.000 and over-blocks 0.000; B1 blocks 0.931 and over-blocks 0.107",
+    "Benign systems: B0 and B1 add unneeded rules every time; P adds none",
+    "Cost: P uses about 8 to 18 times the tokens of B1",
+    "Faults: one run failed to compile an H3 rule; 14 probe timeouts recovered via fallback"
+  ],
+  "heldout": "P is just below B1 on coverage and block rate; its edge is discovery and verification.",
+  "seen": "B1 over-blocks legitimate work here; P does not.",
+  "benign": "Nothing to fix, and P changes nothing."
+}

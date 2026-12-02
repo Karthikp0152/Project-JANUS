@@ -45,3 +45,9 @@ build/
 # Local evaluation outputs
 results/cache/
 last_run*.json
+
+# multi-seed raw outputs (contain twin dumps and prompts)
+results/seed-*/
+
+# slide deck is built locally by docs/presentation/make_deck.py and kept out of the repo
+docs/presentation/*.pptx
