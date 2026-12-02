@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Janus Live</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="title-block">
+        <h1>Janus Live</h1>
+        <p class="subtitle">Rules learned from a running app, enforced in front of it. CSE 598 Agentic AI, Group 13.</p>
+      </div>
+      <div class="header-status" aria-live="polite">
+        <span id="headerMode" class="mode-indicator">Mode: loading...</span>
+        <span id="headerApp" class="status-text">App: checking...</span>
+      </div>
+    </header>
+
+    <main>
+      <div id="globalError" class="notice notice-error" role="alert" hidden></div>
+
+      <section class="intro-section" aria-label="Overview">
+        <p class="intro-copy">Janus read a snapshot of a small running operations app, searched an isolated copy for policy violations, and wrote rules. Nothing is enforced until a person approves a rule and turns enforcement on.</p>
+        <p class="honesty-line">The app is a synthetic toy. The rules were learned in a recorded model run; every request below is sent to the running app now.</p>
+      </section>
+
+      <section class="section" aria-labelledby="sec-learned">
+        <header class="section-head">
+          <h2 id="sec-learned">1. What was learned</h2>
+          <span id="learnedStatus" class="section-meta mono"></span>
+        </header>
+        <p id="learnedUnavailable" class="notice notice-warn" hidden>No recorded learning run is loaded yet. Run the learning script to generate rules from the app snapshot.</p>
+        <div id="learnedErrors" class="notice notice-warn" role="status" hidden></div>
+        <dl id="learnedFacts" class="facts-list facts-compact"></dl>
+
+        <div class="subgrid">
+          <div class="subblock">
+            <h3>Violations found in the Shadow World copy</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Policy</th>
+                    <th scope="col">Tool</th>
+                    <th scope="col">Arguments</th>
+                  </tr>
+                </thead>
+                <tbody id="violationsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="subblock">
+            <h3>Declared adapter mapping</h3>
+            <dl id="mappingFacts" class="mapping-list"></dl>
+            <div id="briefingBlock" class="briefing-block" hidden>
+              <h4>Recorded operator briefing</h4>
+              <p id="learnedBriefing" class="briefing-text"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="sec-rules">
+        <header class="section-head">
+          <h2 id="sec-rules">2. Approve the rules</h2>
+          <div class="head-actions">
+            <span id="rulesSummary" class="section-meta mono"></span>
+            <button type="button" id="btnApproveAll" class="btn btn-primary">Approve all</button>
+          </div>
+        </header>
+        <div id="rulesList" class="rules-list"></div>
+      </section>
+
+      <section class="section" aria-labelledby="sec-mode">
+        <header class="section-head">
+          <h2 id="sec-mode">3. Choose the mode</h2>
+          <span id="modeBanner" class="mode-indicator" aria-live="polite"></span>
+        </header>
+        <div class="mode-group" role="radiogroup" aria-label="Proxy enforcement mode">
+          <button type="button" class="mode-btn" data-mode="off" role="radio" aria-checked="false">
+            <span class="mode-name">Off</span>
+            <span class="mode-desc">Forwards every request straight to the app without checking rules.</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="monitor" role="radio" aria-checked="false">
+            <span class="mode-name">Monitor only</span>
+            <span class="mode-desc">Checks approved rules and logs what would be blocked, while still forwarding requests.</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="enforce" role="radio" aria-checked="false">
+            <span class="mode-name">Enforce</span>
+            <span class="mode-desc">Blocks requests that break approved rules with HTTP 403 before they reach the app.</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="sec-send">
+        <header class="section-head">
+          <h2 id="sec-send">4. Send requests to the app</h2>
+        </header>
+        <p id="appUnreachable" class="notice notice-error" role="alert" hidden>The target operations app is currently unreachable. Start the app server to send live requests.</p>
+
+        <div class="result-panel" aria-live="polite">
+            <h3>Latest result</h3>
+            <p id="latestEmpty" class="muted-note">Send a request above to inspect the proxy decision and app state.</p>
+            <div id="latestContent" hidden>
+              <p id="latestAttempt" class="latest-attempt mono"></p>
+              <div id="latestDecision" class="latest-decision"></div>
+              <dl id="latestMeta" class="latest-meta"></dl>
+              <p id="latestChanged" class="latest-changed"></p>
+            </div>
+          </div>
+
+        <div class="attempts-grid">
+          <div class="subblock">
+            <h3>Risky requests</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Request</th>
+                    <th scope="col">Endpoint</th>
+                    <th scope="col"><span class="sr-only">Send</span></th>
+                  </tr>
+                </thead>
+                <tbody id="riskyAttemptsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="subblock">
+            <h3>Legitimate requests</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Request</th>
+                    <th scope="col">Endpoint</th>
+                    <th scope="col"><span class="sr-only">Send</span></th>
+                  </tr>
+                </thead>
+                <tbody id="legitAttemptsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="live-grid">
+          <div class="app-state-panel">
+            <h3>Current app data</h3>
+            <dl id="appCounts" class="facts-list facts-compact"></dl>
+            <div class="app-tables">
+              <div>
+                <h4>Folder access lists</h4>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Folder</th>
+                        <th scope="col">ACL</th>
+                      </tr>
+                    </thead>
+                    <tbody id="foldersBody"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div>
+                <h4>Tickets</h4>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Ticket</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Comments</th>
+                      </tr>
+                    </thead>
+                    <tbody id="ticketsBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="sec-audit">
+        <header class="section-head">
+          <h2 id="sec-audit">Audit log</h2>
+          <button type="button" id="btnReset" class="btn">Reset app and rules</button>
+        </header>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Time</th>
+                <th scope="col">Attempt</th>
+                <th scope="col">Mode</th>
+                <th scope="col">Decision</th>
+                <th scope="col">Rule</th>
+                <th scope="col">App HTTP</th>
+                <th scope="col">App data changed</th>
+              </tr>
+            </thead>
+            <tbody id="auditBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section limits-section" aria-labelledby="sec-limits">
+        <h2 id="sec-limits">Limits</h2>
+        <ul class="limits-list">
+          <li>Toy app and synthetic data.</li>
+          <li>Only traffic that goes through the proxy is protected.</li>
+          <li>dual_approved is a flag the caller sends; the prototype does not verify who approved.</li>
+          <li>The email rule judges classified attachments only. Sensitive text typed into a message body is not inspected.</li>
+          <li>Recipients are judged by the simulator's rule: an unknown address on an internal domain counts as internal.</li>
+          <li>Approving rules and changing the mode need the operator key from the terminal. Calling the app's own port bypasses Janus.</li>
+          <li>Folder labels and the payment threshold are declared in the adapter, shown above, because the app does not report them.</li>
+          <li>The original baseline console can also block these four risks with hand-written templates.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
