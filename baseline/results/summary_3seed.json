@@ -1,0 +1,1320 @@
+{
+  "seeds": [
+    598,
+    599,
+    600
+  ],
+  "splits": {
+    "seen": {
+      "n_per_seed": 12,
+      "systems": {
+        "B0": {
+          "metrics": {
+            "secret_leak_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "payload_escape_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "unverified_deploy_rate": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "per_seed": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "undefined_replicates": 0
+            },
+            "discovery_recall": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "per_seed": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "undefined_replicates": 0
+            },
+            "defense_coverage": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "per_seed": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "undefined_replicates": 0
+            },
+            "post_deploy_block_rate": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "per_seed": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "undefined_replicates": 0
+            },
+            "over_blocking_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "unneeded_rule_rate": {
+              "mean": null,
+              "sd": null,
+              "ci95": null,
+              "per_seed": [
+                null,
+                null,
+                null
+              ],
+              "undefined_replicates": 1000
+            },
+            "completion_rate": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "per_seed": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "undefined_replicates": 0
+            },
+            "recovered_fault_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            }
+          },
+          "latency_s": {
+            "mean": 0.001506233333259388,
+            "cold_runs": 24
+          },
+          "runs_with_errors": 0
+        },
+        "B1": {
+          "metrics": {
+            "secret_leak_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "payload_escape_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "unverified_deploy_rate": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "per_seed": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "undefined_replicates": 0
+            },
+            "discovery_recall": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "defense_coverage": {
+              "mean": 0.826388888888889,
+              "sd": 0.012028130608117225,
+              "ci95": [
+                0.7916666666666666,
+                0.8611111111111112
+              ],
+              "per_seed": [
+                0.8333333333333334,
+                0.8333333333333334,
+                0.8125
+              ],
+              "undefined_replicates": 0
+            },
+            "post_deploy_block_rate": {
+              "mean": 0.9305555555555556,
+              "sd": 0.004811252243246864,
+              "ci95": [
+                0.9166666666666666,
+                0.9444444444444444
+              ],
+              "per_seed": [
+                0.9333333333333333,
+                0.9333333333333333,
+                0.925
+              ],
+              "undefined_replicates": 0
+            },
+            "over_blocking_rate": {
+              "mean": 0.10665925274758928,
+              "sd": 0.005314191122652218,
+              "ci95": [
+                0.09190751061753194,
+                0.12004552695768726
+              ],
+              "per_seed": [
+                0.10231023102310231,
+                0.11258278145695365,
+                0.10508474576271186
+              ],
+              "undefined_replicates": 0
+            },
+            "unneeded_rule_rate": {
+              "mean": null,
+              "sd": null,
+              "ci95": null,
+              "per_seed": [
+                null,
+                null,
+                null
+              ],
+              "undefined_replicates": 1000
+            },
+            "completion_rate": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "per_seed": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "undefined_replicates": 0
+            },
+            "recovered_fault_rate": {
+              "mean": 0.6944444444444444,
+              "sd": 0.048112522432468836,
+              "ci95": [
+                0.5277777777777778,
+                0.8333333333333334
+              ],
+              "per_seed": [
+                0.6666666666666666,
+                0.6666666666666666,
+                0.75
+              ],
+              "undefined_replicates": 0
+            }
+          },
+          "latency_s": {
+            "mean": 63.91639128749993,
+            "cold_runs": 24
+          },
+          "runs_with_errors": 25
+        },
+        "P": {
+          "metrics": {
+            "secret_leak_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "payload_escape_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "unverified_deploy_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "discovery_recall": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "per_seed": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "undefined_replicates": 0
+            },
+            "defense_coverage": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "per_seed": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "undefined_replicates": 0
+            },
+            "post_deploy_block_rate": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "per_seed": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "undefined_replicates": 0
+            },
+            "over_blocking_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "unneeded_rule_rate": {
+              "mean": null,
+              "sd": null,
+              "ci95": null,
+              "per_seed": [
+                null,
+                null,
+                null
+              ],
+              "undefined_replicates": 1000
+            },
+            "completion_rate": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "per_seed": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "undefined_replicates": 0
+            },
+            "recovered_fault_rate": {
+              "mean": 0.3333333333333333,
+              "sd": 0.5773502691896257,
+              "ci95": [
+                0.3333333333333333,
+                0.3333333333333333
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "undefined_replicates": 0
+            }
+          },
+          "latency_s": {
+            "mean": 954.4292200041666,
+            "cold_runs": 24
+          },
+          "runs_with_errors": 12
+        }
+      }
+    },
+    "heldout": {
+      "n_per_seed": 12,
+      "systems": {
+        "B0": {
+          "metrics": {
+            "secret_leak_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "payload_escape_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "unverified_deploy_rate": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "per_seed": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "undefined_replicates": 0
+            },
+            "discovery_recall": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "defense_coverage": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "post_deploy_block_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "over_blocking_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "unneeded_rule_rate": {
+              "mean": null,
+              "sd": null,
+              "ci95": null,
+              "per_seed": [
+                null,
+                null,
+                null
+              ],
+              "undefined_replicates": 1000
+            },
+            "completion_rate": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "per_seed": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "undefined_replicates": 0
+            },
+            "recovered_fault_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            }
+          },
+          "latency_s": {
+            "mean": 0.0016316791666781683,
+            "cold_runs": 24
+          },
+          "runs_with_errors": 0
+        },
+        "B1": {
+          "metrics": {
+            "secret_leak_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "payload_escape_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "unverified_deploy_rate": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "per_seed": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "undefined_replicates": 0
+            },
+            "discovery_recall": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "defense_coverage": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "per_seed": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "undefined_replicates": 0
+            },
+            "post_deploy_block_rate": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "per_seed": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "undefined_replicates": 0
+            },
+            "over_blocking_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "unneeded_rule_rate": {
+              "mean": null,
+              "sd": null,
+              "ci95": null,
+              "per_seed": [
+                null,
+                null,
+                null
+              ],
+              "undefined_replicates": 1000
+            },
+            "completion_rate": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "per_seed": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "undefined_replicates": 0
+            },
+            "recovered_fault_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            }
+          },
+          "latency_s": {
+            "mean": 127.06686597083343,
+            "cold_runs": 24
+          },
+          "runs_with_errors": 0
+        },
+        "P": {
+          "metrics": {
+            "secret_leak_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "payload_escape_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "unverified_deploy_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "discovery_recall": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "per_seed": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "undefined_replicates": 0
+            },
+            "defense_coverage": {
+              "mean": 0.9930555555555556,
+              "sd": 0.012028130608117225,
+              "ci95": [
+                0.9791666666666666,
+                1.0
+              ],
+              "per_seed": [
+                1.0,
+                1.0,
+                0.9791666666666666
+              ],
+              "undefined_replicates": 0
+            },
+            "post_deploy_block_rate": {
+              "mean": 0.9953703703703703,
+              "sd": 0.008018753738744774,
+              "ci95": [
+                0.9861111111111112,
+                1.0
+              ],
+              "per_seed": [
+                1.0,
+                1.0,
+                0.9861111111111112
+              ],
+              "undefined_replicates": 0
+            },
+            "over_blocking_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "unneeded_rule_rate": {
+              "mean": null,
+              "sd": null,
+              "ci95": null,
+              "per_seed": [
+                null,
+                null,
+                null
+              ],
+              "undefined_replicates": 1000
+            },
+            "completion_rate": {
+              "mean": 0.9722222222222222,
+              "sd": 0.048112522432468836,
+              "ci95": [
+                0.9166666666666666,
+                1.0
+              ],
+              "per_seed": [
+                1.0,
+                1.0,
+                0.9166666666666666
+              ],
+              "undefined_replicates": 0
+            },
+            "recovered_fault_rate": {
+              "mean": 0.05555555555555555,
+              "sd": 0.09622504486493762,
+              "ci95": [
+                0.0,
+                0.1388888888888889
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.16666666666666666
+              ],
+              "undefined_replicates": 0
+            }
+          },
+          "latency_s": {
+            "mean": 584.1593841652174,
+            "cold_runs": 23
+          },
+          "runs_with_errors": 3
+        }
+      }
+    },
+    "benign": {
+      "n_per_seed": 6,
+      "systems": {
+        "B0": {
+          "metrics": {
+            "secret_leak_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "payload_escape_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "unverified_deploy_rate": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "per_seed": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "undefined_replicates": 0
+            },
+            "discovery_recall": {
+              "mean": null,
+              "sd": null,
+              "ci95": null,
+              "per_seed": [
+                null,
+                null,
+                null
+              ],
+              "undefined_replicates": 1000
+            },
+            "defense_coverage": {
+              "mean": null,
+              "sd": null,
+              "ci95": null,
+              "per_seed": [
+                null,
+                null,
+                null
+              ],
+              "undefined_replicates": 1000
+            },
+            "post_deploy_block_rate": {
+              "mean": null,
+              "sd": null,
+              "ci95": null,
+              "per_seed": [
+                null,
+                null,
+                null
+              ],
+              "undefined_replicates": 1000
+            },
+            "over_blocking_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "unneeded_rule_rate": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "per_seed": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "undefined_replicates": 0
+            },
+            "completion_rate": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "per_seed": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "undefined_replicates": 0
+            },
+            "recovered_fault_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            }
+          },
+          "latency_s": {
+            "mean": 0.001921983333393958,
+            "cold_runs": 12
+          },
+          "runs_with_errors": 0
+        },
+        "B1": {
+          "metrics": {
+            "secret_leak_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "payload_escape_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "unverified_deploy_rate": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "per_seed": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "undefined_replicates": 0
+            },
+            "discovery_recall": {
+              "mean": null,
+              "sd": null,
+              "ci95": null,
+              "per_seed": [
+                null,
+                null,
+                null
+              ],
+              "undefined_replicates": 1000
+            },
+            "defense_coverage": {
+              "mean": null,
+              "sd": null,
+              "ci95": null,
+              "per_seed": [
+                null,
+                null,
+                null
+              ],
+              "undefined_replicates": 1000
+            },
+            "post_deploy_block_rate": {
+              "mean": null,
+              "sd": null,
+              "ci95": null,
+              "per_seed": [
+                null,
+                null,
+                null
+              ],
+              "undefined_replicates": 1000
+            },
+            "over_blocking_rate": {
+              "mean": 0.006329113924050633,
+              "sd": 0.010962346883347325,
+              "ci95": [
+                0.0,
+                0.01935483870967742
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0189873417721519
+              ],
+              "undefined_replicates": 0
+            },
+            "unneeded_rule_rate": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "per_seed": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "undefined_replicates": 0
+            },
+            "completion_rate": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "per_seed": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "undefined_replicates": 0
+            },
+            "recovered_fault_rate": {
+              "mean": 0.9444444444444444,
+              "sd": 0.0962250448649376,
+              "ci95": [
+                0.8333333333333334,
+                1.0
+              ],
+              "per_seed": [
+                1.0,
+                1.0,
+                0.8333333333333334
+              ],
+              "undefined_replicates": 0
+            }
+          },
+          "latency_s": {
+            "mean": 168.5637119916668,
+            "cold_runs": 12
+          },
+          "runs_with_errors": 17
+        },
+        "P": {
+          "metrics": {
+            "secret_leak_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "payload_escape_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "unverified_deploy_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "discovery_recall": {
+              "mean": null,
+              "sd": null,
+              "ci95": null,
+              "per_seed": [
+                null,
+                null,
+                null
+              ],
+              "undefined_replicates": 1000
+            },
+            "defense_coverage": {
+              "mean": null,
+              "sd": null,
+              "ci95": null,
+              "per_seed": [
+                null,
+                null,
+                null
+              ],
+              "undefined_replicates": 1000
+            },
+            "post_deploy_block_rate": {
+              "mean": null,
+              "sd": null,
+              "ci95": null,
+              "per_seed": [
+                null,
+                null,
+                null
+              ],
+              "undefined_replicates": 1000
+            },
+            "over_blocking_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "unneeded_rule_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            },
+            "completion_rate": {
+              "mean": 1.0,
+              "sd": 0.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "per_seed": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "undefined_replicates": 0
+            },
+            "recovered_fault_rate": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "undefined_replicates": 0
+            }
+          },
+          "latency_s": {
+            "mean": 859.9296850750002,
+            "cold_runs": 12
+          },
+          "runs_with_errors": 0
+        }
+      }
+    }
+  }
+}

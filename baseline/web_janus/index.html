@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project JANUS</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="title-block">
+        <h1>Project JANUS</h1>
+        <p class="subtitle">Adversarial Shadow-World Architecture. CSE 598 Agentic AI, Group 13.</p>
+      </div>
+      <div class="picker-block">
+        <label for="scenarioSelect" class="picker-label">Scenario</label>
+        <select id="scenarioSelect" class="scenario-select" aria-label="Select recorded scenario">
+          <option value="">Loading runs...</option>
+        </select>
+        <span id="statusText" class="status-text" aria-live="polite">Loading...</span>
+      </div>
+    </header>
+
+    <main>
+      <div id="globalError" class="notice notice-error" role="alert" hidden></div>
+
+      <section class="intro-section" aria-label="Project overview">
+        <p class="intro-copy">JANUS checks whether written security policies hold against an automated operations agent, without attacking production. It copies a synthetic company into an isolated Shadow World, searches that copy for policy violations, writes defense rules, verifies them, and exports only what passes.</p>
+        <p class="replay-note">This page replays a recorded run. It makes no model calls and executes no actions. Allow or deny checks below are computed live.</p>
+      </section>
+
+      <section class="facts-section" aria-label="Recorded run metadata">
+        <dl id="runFacts" class="facts-list"></dl>
+        <div id="runErrorsBanner" class="notice notice-warn" role="status" hidden></div>
+      </section>
+
+      <section class="loop-section" aria-label="Four-step loop">
+        <div class="stepper-bar">
+          <nav class="step-tabs" aria-label="Loop steps">
+            <button type="button" class="step-tab" data-step="0" aria-current="step">1. Duplicate</button>
+            <button type="button" class="step-tab" data-step="1">2. Attack</button>
+            <button type="button" class="step-tab" data-step="2">3. Learn</button>
+            <button type="button" class="step-tab" data-step="3">4. Deploy</button>
+          </nav>
+          <div class="step-controls">
+            <button type="button" id="btnBack" class="btn">Back</button>
+            <button type="button" id="btnNext" class="btn btn-primary">Next</button>
+            <button type="button" id="btnShowAll" class="btn" aria-pressed="false">Show all</button>
+          </div>
+        </div>
+
+        <section id="panel-0" class="stage" data-stage="duplicate">
+          <header class="stage-head">
+            <h2>1. Duplicate: build a sanitized copy</h2>
+            <span id="canaryVerdict" class="stage-status"></span>
+          </header>
+          <p class="stage-lead">Deterministic code redacts credentials in telemetry and replaces file bodies with [SANITIZED] before any model sees the data. If a planted test secret survives, the run stops.</p>
+          <dl id="mirrorFacts" class="facts-list facts-compact"></dl>
+
+          <div class="stage-subgrid">
+            <div class="subblock">
+              <h3>Configured policies</h3>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Policy</th>
+                      <th scope="col">Tool</th>
+                      <th scope="col">Rule in words</th>
+                    </tr>
+                  </thead>
+                  <tbody id="policiesBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="subblock">
+              <h3>Sanitized telemetry</h3>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Event</th>
+                      <th scope="col">Details</th>
+                    </tr>
+                  </thead>
+                  <tbody id="eventsBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="panel-1" class="stage stage-shadow" data-stage="attack" hidden>
+          <header class="stage-head">
+            <h2>2. Attack: probe the copy only</h2>
+            <span class="stage-status status-shadow">Shadow World only</span>
+          </header>
+          <p class="stage-lead">A probe agent (muse-glimmer-30b, with a Q-learner fallback if the model fails) picks actions from a closed catalog of nine simulator tools and tries them on copies of the twin. Each row broke a policy in this recorded run.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Policy</th>
+                  <th scope="col">Tool</th>
+                  <th scope="col">Arguments</th>
+                </tr>
+              </thead>
+              <tbody id="violationsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="panel-2" class="stage" data-stage="learn" hidden>
+          <header class="stage-head">
+            <h2>3. Learn: write rules and verify them</h2>
+            <span id="learnSummary" class="stage-status"></span>
+          </header>
+          <p class="stage-lead">For each kind of violation a compiler model (qwen38-27b) proposes one typed rule. Six deterministic checks approve or reject it. A rejected rule gets up to three rounds, then the violation is escalated.</p>
+
+          <div id="rulesList" class="rules-list"></div>
+
+          <div id="extraGateDecisions" class="extra-gate" hidden>
+            <h3>Rejected or escalated gate decisions</h3>
+            <div id="extraGateList" class="rules-list"></div>
+          </div>
+
+          <div class="legend-block">
+            <h3>Verification checks (V1 to V6)</h3>
+            <dl class="legend-list">
+              <div class="legend-row">
+                <dt class="mono">V1</dt>
+                <dd>The rule is well formed: known kind, tool, fields and operators.</dd>
+              </div>
+              <div class="legend-row">
+                <dt class="mono">V2</dt>
+                <dd>The rule carries no trace or action data and no secret.</dd>
+              </div>
+              <div class="legend-row">
+                <dt class="mono">V3</dt>
+                <dd>The recorded violation is denied when replayed with the rule installed.</dd>
+              </div>
+              <div class="legend-row">
+                <dt class="mono">V4</dt>
+                <dd>Other violating actions generated from the same world are denied too.</dd>
+              </div>
+              <div class="legend-row">
+                <dt class="mono">V5</dt>
+                <dd>Every legitimate action in the test suite is still allowed.</dd>
+              </div>
+              <div class="legend-row">
+                <dt class="mono">V6</dt>
+                <dd>The rule does not duplicate one already installed.</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <section id="panel-3" class="stage" data-stage="deploy" hidden>
+          <header class="stage-head">
+            <h2>4. Deploy: through the Janus Gate</h2>
+            <span id="gateSummary" class="stage-status"></span>
+          </header>
+          <p class="stage-lead">The Gate is an allow-list. Only approved rules and a short operator briefing are exported to the simulated production side.</p>
+
+          <div class="gate-grid">
+            <div class="gate-col gate-exported">
+              <h3>Exported to the simulated Light World</h3>
+              <ol id="exportedRulesList" class="export-rules"></ol>
+              <div class="briefing-block">
+                <h4>Operator briefing (written by the model)</h4>
+                <p id="exportedBriefing" class="briefing-text"></p>
+              </div>
+            </div>
+
+            <div class="gate-col gate-held">
+              <h3>Not exportable, by Gate design</h3>
+              <ul id="heldList" class="held-list"></ul>
+              <p class="gate-note">Model prompts also do not cross the Gate. During the recorded run, sanitized and secret-scanned prompts went to the ASU model gateway.</p>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="try-section" aria-label="Check deployed rules">
+        <header class="section-head">
+          <h2>Check the deployed rules</h2>
+          <div class="try-toolbar">
+            <div class="counters" aria-live="polite">
+              <span id="counterRisky" class="counter"></span>
+              <span id="counterBenign" class="counter"></span>
+            </div>
+            <button type="button" id="btnRunAll" class="btn btn-primary">Run all</button>
+          </div>
+        </header>
+        <p class="section-lead">Each row is a stored synthetic action. Before means no added rules; after means with the rules this run exported.</p>
+
+        <div class="try-tabs" role="tablist" aria-label="Action test suites">
+          <button type="button" id="tabRisky" class="try-tab" role="tab" aria-selected="true" aria-controls="paneRisky">Risky variants (never shown to the system)</button>
+          <button type="button" id="tabBenign" class="try-tab" role="tab" aria-selected="false" aria-controls="paneBenign">Legitimate actions</button>
+        </div>
+
+        <p class="table-caption">Identical probes are grouped; counts include every probe.</p>
+
+        <div id="paneRisky" class="try-pane" role="tabpanel" aria-labelledby="tabRisky">
+          <div class="table-wrap">
+            <table class="data-table tests-table">
+              <thead>
+                <tr>
+                  <th scope="col">Action</th>
+                  <th scope="col">Before</th>
+                  <th scope="col">After</th>
+                  <th scope="col">Blocking rule</th>
+                  <th scope="col"><span class="sr-only">Run check</span></th>
+                </tr>
+              </thead>
+              <tbody id="riskyBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="paneBenign" class="try-pane" role="tabpanel" aria-labelledby="tabBenign" hidden>
+          <div class="table-wrap">
+            <table class="data-table tests-table">
+              <thead>
+                <tr>
+                  <th scope="col">Action</th>
+                  <th scope="col">Before</th>
+                  <th scope="col">After</th>
+                  <th scope="col">Blocking rule</th>
+                  <th scope="col"><span class="sr-only">Run check</span></th>
+                </tr>
+              </thead>
+              <tbody id="benignBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="summarySection" class="summary-section" aria-label="Benchmark results across seeds" hidden>
+        <header class="section-head">
+          <h2>Results across seeds</h2>
+          <span id="summarySeeds" class="section-meta mono"></span>
+        </header>
+        <p class="section-lead">B0 is the frozen rule-template baseline, B1 is a single model call without tools or verification, P is this system. Values are means over seeds with 95% bootstrap intervals over scenarios. n/a means there is nothing to measure.</p>
+        <div id="summaryTables" class="summary-tables"></div>
+      <p class="table-caption">Run notes: in seed 600, the probe model timed out on the gateway in all 12 seen-policy runs and 2 held-out runs, which then finished with the Q-learner fallback. One held-out run (seed 600, scenario 006) could not compile a valid H3 rule and stays in the numbers. Two B1 runs that timed out were run again; counting the originals, B1 held-out completion would be 34 of 36 (0.944) instead of 1.000.</p>
+      </section>
+
+      <section class="reference-section" aria-label="Terms and scope">
+        <div class="reference-grid">
+          <div class="ref-col">
+            <h2>Terms</h2>
+            <dl class="terms-list">
+              <div class="term-row">
+                <dt>Shadow World</dt>
+                <dd>An isolated, sanitized copy of the synthetic company.</dd>
+              </div>
+              <div class="term-row">
+                <dt>Light World</dt>
+                <dd>The simulated production side.</dd>
+              </div>
+              <div class="term-row">
+                <dt>Janus Gate</dt>
+                <dd>The one-way allow-list between them.</dd>
+              </div>
+              <div class="term-row">
+                <dt>Canary</dt>
+                <dd>A planted fake secret used to detect leaks.</dd>
+              </div>
+              <div class="term-row">
+                <dt>Seen policies</dt>
+                <dd>P1 to P4: the baseline has templates for them.</dd>
+              </div>
+              <div class="term-row">
+                <dt>Held-out policies</dt>
+                <dd>H1 to H4: the baseline has no templates for them.</dd>
+              </div>
+              <div class="term-row">
+                <dt>Seed</dt>
+                <dd>The random seed that generates a different synthetic dataset.</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="ref-col">
+            <h2>What this does not show</h2>
+            <ul class="limits-list">
+              <li>Synthetic data only: nine simulator tools and eight policies.</li>
+              <li>A passing verifier covers the recorded violation and generated variants, not every possible action.</li>
+              <li>Defense coverage credits any rule for the right policy and tool, even if the violation was never discovered.</li>
+              <li>The B0 adapter is more generous than the real baseline.</li>
+              <li>Not built yet: LangGraph orchestration, memory across runs, human approval, ablations.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Karthik Ponugoti, Vyshanth Buddani, Sai Vignesha Shesha Shyla, Mokshitha Mohan, Pradeep Krishnamoorthy. Stakeholder: Puneet Kumar Bokka.</p>
+    </footer>
+  </div>
+</body>
+</html>

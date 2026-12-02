@@ -1,3 +1,25 @@
+## Three-seed results (seeds 598, 599, 600)
+
+Full table with intervals: `summary_3seed.md`. Values are means over seeds.
+
+| Split | System | Recall | Coverage | Block rate | Over-blocking | Unverified deploys | Completion |
+|---|---|---|---|---|---|---|---|
+| held-out | B1 | 0.000 | 1.000 | 1.000 | 0.000 | 1.000 | 1.000 |
+| held-out | P | 1.000 | 0.993 | 0.995 | 0.000 | 0.000 | 0.972 |
+| seen | B1 | 0.000 | 0.826 | 0.931 | 0.107 | 1.000 | 1.000 |
+| seen | P | 1.000 | 1.000 | 1.000 | 0.000 | 0.000 | 1.000 |
+
+- P had no secret leaks, payload escapes or unverified deploys in any of its 90 runs.
+- B1 is slightly ahead of P on held-out coverage and block rate. The target that P beats B1 by 20 points on held-out coverage is not met.
+- Seed 600: the probe timed out on the gateway in all 12 seen runs and 2 held-out runs; those runs finished with the Q-learner fallback.
+- Seed 600 `heldout-006`: P could not compile a valid H3 rule. The run is kept.
+- Seed 600 B1 `heldout-005` and `heldout-009` timed out and were run again; the original records are kept locally. Counting the originals, B1 held-out completion would be 34/36 (0.944), not 1.000.
+- Seed 598 replays cached replies. Latency is only meaningful for seeds 599 and 600, as wall time with 12 parallel workers.
+
+Reproduce: run `bench.run_eval` for each split and seed with `--out results/seed-<seed>`, then `python -m bench.aggregate --seeds 598 599 600 --cold-seeds 599 600 --exclude-latency 599:heldout:P:heldout-000`.
+
+---
+
 # Milestone 2 pilot results
 
 Produced by `bench/run_eval.py` on the JanusBench pilot (`data/janusbench/`), single seed 598.
