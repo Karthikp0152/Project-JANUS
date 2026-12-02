@@ -223,6 +223,12 @@ Script: [`docs/presentation/DEMO-LIVE.md`](docs/presentation/DEMO-LIVE.md).
 
 ---
 
+## Early experiment: multi-step violations
+
+A separate custom searcher (not system P) against random fuzzers on three policies that need several actions: 3.00 of 3 found against 0.42 at 18 actions; a fuzzer nearly matches with about 100 times more actions. Method and caveats: [`experiments/chain/README.md`](experiments/chain/README.md).
+
+---
+
 ## Baseline web console (optional demo)
 
 ```bash

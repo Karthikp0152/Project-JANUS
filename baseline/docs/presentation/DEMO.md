@@ -50,9 +50,11 @@ Pick `s600-heldout-006`, open Learn and Deploy, then **Run all**. No valid H3 ru
 | Is P better than a single LLM call (B1)? | Not on held-out coverage: B1 1.000, P 0.993 over three seeds, so our 20-point target was not met. P discovers violations and verifies rules, and on seen policies B1 wrongly blocks 10.7% of legitimate actions while P blocks none. |
 | What do the confidence intervals cover? | Resampling of scenarios within each seed. They do not capture all variation between seeds, so they are not total uncertainty. |
 | Why keep the seed-600 runs that fell back to the Q-learner, but re-run B1? | The fallback is part of P's design and those runs completed. The two B1 runs crashed on gateway timeouts and produced nothing. About a third of P's seen-policy runs used the fallback probe. |
+| Why not just brute force it? | On the single-step benchmark you could. In a separate early experiment on multi-step policies, a custom AI searcher found all 3 in 18 actions against 0.42 for the best random fuzzer; the fuzzer nearly matched with about 100 times more actions. That searcher is not yet part of P. |
+| Does it protect a running app? | Yes, as a prototype on a toy app: see Janus Live (`DEMO-LIVE.md`). |
 | Can it attack a real system? | No. Nine simulator tools on synthetic data, and the Gate only exports rules and a briefing. |
 | Is the baseline comparison fair? | Our B0 adapter is more generous than the real baseline, which favours B0. |
-| What is not built? | LangGraph, persistent memory, human approval, ablations, robustness split. |
+| What is not built? | LangGraph, persistent memory, approval inside the pipeline, ablations, robustness split. |
 
 ## If something breaks
 

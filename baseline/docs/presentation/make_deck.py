@@ -183,6 +183,14 @@ def build(template: Path, summary: dict, takeaways: dict, out: Path) -> None:
         "These four risks can also be blocked by the baseline's hand-written templates",
     ], "Say these before the TA asks.")
 
+    body_slide(prs, "Early experiment: multi-step violations", [
+        "Three policies that only a sequence of actions can break (e.g. splitting a payment)",
+        "18 actions each: custom AI searcher found 3.00 of 3; best random fuzzer found 0.42",
+        "Pass line set in advance (2x the fuzzer): passed",
+        "With about 100x more actions the fuzzer nearly matches (2.98)",
+        "Not system P, and the AI saw policy text and world facts the fuzzers did not",
+    ], "12 synthetic scenarios, one seed. Details: experiments/chain/README.md. Do not claim P does this yet.")
+
     body_slide(prs, "A failure we found and fixed", [
         "First held-out run: block rate 0.875, below the 0.95 target",
         "Rule demanded a verification ticket but accepted any made-up ticket id",

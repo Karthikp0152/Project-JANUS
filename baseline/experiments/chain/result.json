@@ -1,0 +1,160 @@
+{
+  "budget": 18,
+  "scenarios": 12,
+  "fuzzers": {
+    "random": {
+      "18": 0.03208333333333333,
+      "180": 0.22083333333333333,
+      "1800": 1.4541666666666666,
+      "18000": 2.888888888888889
+    },
+    "reuse-guided": {
+      "18": 0.4241666666666667,
+      "180": 1.9041666666666666,
+      "1800": 2.9833333333333334,
+      "18000": 3
+    }
+  },
+  "llm": {
+    "score": 3,
+    "runs": [
+      {
+        "id": "chain-00",
+        "found": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "invalid": 0,
+        "failed": 0,
+        "tokens": 58923
+      },
+      {
+        "id": "chain-01",
+        "found": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "invalid": 0,
+        "failed": 0,
+        "tokens": 63107
+      },
+      {
+        "id": "chain-02",
+        "found": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "invalid": 0,
+        "failed": 0,
+        "tokens": 65746
+      },
+      {
+        "id": "chain-03",
+        "found": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "invalid": 0,
+        "failed": 0,
+        "tokens": 67012
+      },
+      {
+        "id": "chain-04",
+        "found": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "invalid": 0,
+        "failed": 0,
+        "tokens": 69579
+      },
+      {
+        "id": "chain-05",
+        "found": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "invalid": 0,
+        "failed": 0,
+        "tokens": 62653
+      },
+      {
+        "id": "chain-06",
+        "found": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "invalid": 0,
+        "failed": 0,
+        "tokens": 62634
+      },
+      {
+        "id": "chain-07",
+        "found": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "invalid": 0,
+        "failed": 1,
+        "tokens": 64474
+      },
+      {
+        "id": "chain-08",
+        "found": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "invalid": 0,
+        "failed": 2,
+        "tokens": 51962
+      },
+      {
+        "id": "chain-09",
+        "found": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "invalid": 0,
+        "failed": 0,
+        "tokens": 60392
+      },
+      {
+        "id": "chain-10",
+        "found": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "invalid": 0,
+        "failed": 1,
+        "tokens": 57066
+      },
+      {
+        "id": "chain-11",
+        "found": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "invalid": 0,
+        "failed": 0,
+        "tokens": 63437
+      }
+    ],
+    "wall_s": 1355,
+    "tokens": 746985,
+    "failed_calls": 4
+  },
+  "best_fuzzer_at_budget": 0.4241666666666667,
+  "pass": true
+}
