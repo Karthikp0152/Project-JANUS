@@ -167,6 +167,22 @@ def build(template: Path, summary: dict, takeaways: dict, out: Path) -> None:
         "Try it: check stored risky variants and legitimate actions against the deployed rules",
     ], "Switch to http://127.0.0.1:8766. Fallback: screenshots in docs/presentation/screens.")
 
+    body_slide(prs, "Janus Live: protecting a running app", [
+        "Janus read a running toy app, attacked a sanitized copy and learned 4 rules (P1-P4)",
+        "Each rule passed all six checks; a person still approves it",
+        "A proxy enforces the rules on live requests: off, monitor or enforce",
+        "4 policy-breaking requests and 1 unknown user: accepted with Janus off, denied in enforce",
+        "8 legitimate requests: all still succeed, including comment then close",
+    ], "Switch to the operator URL on port 8767. Script: docs/presentation/DEMO-LIVE.md.")
+
+    body_slide(prs, "Janus Live: what it does not do", [
+        "Toy app and synthetic data; one recorded learning run (about 18 minutes)",
+        "Only traffic through the proxy is protected; the app port itself stays open",
+        "Email rule checks classified attachments, not text typed into the body",
+        "The approval flag on payments is whatever the caller sends",
+        "These four risks can also be blocked by the baseline's hand-written templates",
+    ], "Say these before the TA asks.")
+
     body_slide(prs, "A failure we found and fixed", [
         "First held-out run: block rate 0.875, below the 0.95 target",
         "Rule demanded a verification ticket but accepted any made-up ticket id",
@@ -180,7 +196,7 @@ def build(template: Path, summary: dict, takeaways: dict, out: Path) -> None:
         "Synthetic worlds, 30 scenarios per seed, 3 probe episodes, horizon 3",
         "Coverage credits any rule for the right policy and tool, even without discovery",
         "The B0 adapter is more generous than the real baseline",
-        "Not built: LangGraph, persistent memory, human approval, ablations, robustness split",
+        "Not built: LangGraph, persistent memory, ablations, robustness split; approval exists only in Janus Live",
         "P costs far more tokens and time than one model call",
     ], "Own the limits; they are all written down in the repo.")
 

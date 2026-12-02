@@ -234,7 +234,9 @@
     $("latestEmpty").hidden = !!entry;
     $("latestContent").hidden = !entry;
     if (!entry) return;
-    $("latestAttempt").textContent = `${entry.attempt || "http"} | ${entry.method || ""} ${entry.path || ""}`.trim();
+    const known = attempts.find((a) => a.id === entry.attempt);
+    const title = known ? known.label : "Direct HTTP request";
+    $("latestAttempt").textContent = `${title} | ${entry.method || ""} ${entry.path || ""}`.trim();
     const dec = $("latestDecision");
     dec.textContent = `Decision: ${DEC_LABEL[entry.decision] || entry.decision}`;
     dec.className = `latest-decision is-${decCls(entry.decision)}`;
@@ -262,7 +264,7 @@
       tr.appendChild(el("td", "mono", String(a.n ?? "")));
       const when = new Date(a.time);
       tr.appendChild(el("td", "mono", Number.isNaN(when.getTime()) ? a.time || "" : when.toLocaleTimeString()));
-      tr.appendChild(el("td", "mono", a.attempt || "http"));
+      tr.appendChild(el("td", "", (attempts.find((x) => x.id === a.attempt) || {}).label || "Direct HTTP request"));
       tr.appendChild(el("td", "mono", MODE_LABEL[a.mode] || a.mode || ""));
       tr.appendChild(el("td", `mono dec-${decCls(a.decision)}`, DEC_LABEL[a.decision] || a.decision || ""));
       tr.appendChild(el("td", "mono", a.rule_id || "none"));

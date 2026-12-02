@@ -202,6 +202,27 @@ python -m bench.aggregate --seeds 598 599 600   # needs all three splits for eve
 
 ---
 
+## Janus Live: protect a running app
+
+```bash
+python run_demo.py      # starts the replay demo, the toy app and Janus Live
+```
+
+Open the operator URL it prints (http://127.0.0.1:8767/#key=...).
+
+| Part | What happens |
+|---|---|
+| App | The unmodified toy app `production/app.py`, started by `run_acme.py` with a little extra synthetic data |
+| Learn | `scripts/learn_from_app.py` reads the running app, runs P on a sanitized copy and records approved rules in `web_live/learned.json`. One recorded run: 4 rules for P1-P4, each passing V1-V6 in round 1, about 18 minutes on ASU RC |
+| Approve | Rules start pending. A person approves them. Modes: off, monitor, enforce |
+| Enforce | `janus_live.py` checks each request against the app's current state before forwarding it, and keeps an audit log |
+
+Limits: a prototype on a synthetic app. Only traffic through the proxy is protected; the app's own port stays open. The email rule judges classified attachments, not message text. `dual_approved` is a caller-supplied flag. P1-P4 are the seen policies, which the baseline can also block with hand-written templates.
+
+Script: [`docs/presentation/DEMO-LIVE.md`](docs/presentation/DEMO-LIVE.md).
+
+---
+
 ## Baseline web console (optional demo)
 
 ```bash

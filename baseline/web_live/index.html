@@ -58,7 +58,7 @@
             <h3>Declared adapter mapping</h3>
             <dl id="mappingFacts" class="mapping-list"></dl>
             <div id="briefingBlock" class="briefing-block" hidden>
-              <h4>Recorded operator briefing</h4>
+              <h4>Recorded briefing (from the automated V1 to V6 checks, before human approval)</h4>
               <p id="learnedBriefing" class="briefing-text"></p>
             </div>
           </div>
@@ -74,6 +74,7 @@
           </div>
         </header>
         <div id="rulesList" class="rules-list"></div>
+        <p class="muted-note">Checks on each rule: V1 well formed, V2 carries no trace data or secrets, V3 blocks the recorded violation, V4 blocks generated variants, V5 allows legitimate actions, V6 not a duplicate.</p>
       </section>
 
       <section class="section" aria-labelledby="sec-mode">
@@ -105,7 +106,7 @@
 
         <div class="result-panel" aria-live="polite">
             <h3>Latest result</h3>
-            <p id="latestEmpty" class="muted-note">Send a request above to inspect the proxy decision and app state.</p>
+            <p id="latestEmpty" class="muted-note">Send a request below to inspect the proxy decision and app state.</p>
             <div id="latestContent" hidden>
               <p id="latestAttempt" class="latest-attempt mono"></p>
               <div id="latestDecision" class="latest-decision"></div>
@@ -148,8 +149,7 @@
           </div>
         </div>
 
-        <div class="live-grid">
-          <div class="app-state-panel">
+        <div class="app-state-panel">
             <h3>Current app data</h3>
             <dl id="appCounts" class="facts-list facts-compact"></dl>
             <div class="app-tables">
@@ -184,7 +184,6 @@
               </div>
             </div>
           </div>
-        </div>
       </section>
 
       <section class="section" aria-labelledby="sec-audit">

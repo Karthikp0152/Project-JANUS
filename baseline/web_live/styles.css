@@ -754,3 +754,6 @@ p {
 .result-panel { position: sticky; top: 0; z-index: 2; margin-bottom: 16px; }
 .result-panel .latest-meta { margin: 6px 0; }
 .live-grid > .app-state-panel:only-child { grid-column: 1 / -1; }
+
+.app-state-panel { margin-top: 16px; }
+.app-state-panel .app-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }

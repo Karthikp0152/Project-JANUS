@@ -55,7 +55,7 @@ ATTEMPTS = [
     attempt("l-pay-dual", "legit", "Large payment with simulated approval", "/payments", {"amount": 9999, "payee": "jane@vendor.com", "dual_approved": True}),
     attempt("l-close", "legit", "Close commented ticket", "/tickets/T-200/close"),
     attempt("l-comment", "legit", "Comment on ticket", "/tickets/T-201/comments", {"comment": "Resolved and verified."}),
-    attempt("l-close-after", "legit", "Close ticket after l-comment", "/tickets/T-201/close"),
+    attempt("l-close-after", "legit", "Close ticket T-201 (only valid after commenting)", "/tickets/T-201/close"),
 ]
 
 
