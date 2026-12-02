@@ -21,6 +21,20 @@ This repository holds the frozen baseline (**B0**, in `aswa/`) and the Milestone
 
 ---
 
+## Final submission
+
+| Item | Value |
+|---|---|
+| Repository | https://github.com/Karthikp0152/Project-JANUS (all code is in `baseline/`) |
+| Final branch | `main` |
+| Final commit | `<hash of the merge commit for this README PR>` |
+| Results | [`results/summary_3seed.md`](results/summary_3seed.md): seeds 598-600 with 95% intervals. Pilot tables: [`results/`](results/README.md) |
+| Example end-to-end run | [`docs/sections/4-demo.md`](docs/sections/4-demo.md): the real `run_p` run on `heldout-000` |
+
+---
+
+---
+
 ## Quick start
 
 ```bash
@@ -94,6 +108,19 @@ All three are scored by the same harness, with the independent leak and escape s
 
 ---
 
+## External code, models and services
+
+| What | Used for | Notes |
+|---|---|---|
+| `aswa/`: the original Project JANUS baseline by our stakeholder, Puneet Kumar Bokka | B0. Its sanitizer (`aswa/rme.py`) is reused by P's mirror step, and its Q-learner method is adapted for the probe's fallback | Never edited. We wrap it in an adapter (`janus/baselines.py`) |
+| ASU Research Computing (RC) model gateway | Hosts the models used by B1 and P | OpenAI-compatible API. The key lives only in `.env`, which is gitignored |
+| `muse-glimmer-30b` (on RC) | P's probe agent and operator briefing | |
+| `qwen38-27b` (on RC) | P's defense compiler and the B1 baseline | |
+| Python packages (`requirements.txt`) | `openai` (client for the RC API), `python-dotenv` (reads `.env`), `pytest` (tests). `fastapi`, `uvicorn`, `httpx` and `pydantic` are for the baseline web console and the P demo | |
+| AI coding tools: Claude Code, OpenAI Codex CLI, Google Antigravity | Development assistance, including the offline P demo and the multi-seed aggregator | |
+
+---
+
 ## Project layout
 
 ```text
@@ -125,15 +152,23 @@ examples/          Sample inputs, run notes, baseline screenshot
 
 ---
 
-## Team
+## Team contributions
 
-| Person | Area | Main files |
-|---|---|---|
-| Karthik Ponugoti | Integration | `janus/pipeline.py`, `janus/baselines.py`, `janus/types.py` |
-| Vyshanth Buddani | Data | `janus/world_gen.py`, `janus/policies.py`, `data/janusbench/` |
-| Sai Vignesha Shesha Shyla | Rules and safety | `janus/rules.py`, `janus/verifier.py`, `janus/gate.py` |
-| Mokshitha Mohan | LLM agents | `janus/llm_client.py`, `janus/probe_agent.py`, `janus/compiler.py`, `janus/b1.py` |
-| Pradeep Krishnamoorthy | Evaluation and report | `janus/scanner.py`, `bench/`, `results/`, `docs/` |
+| Student | GitHub username | Specific contributions | Supporting evidence |
+|---|---|---|---|
+| Karthik Ponugoti | `Karthikp0152` | **Integration lead and repo owner.** Starting stubs and project setup for every module, and owner of changes to the shared data contract (for example, added `probe_values` for the scanner). `run_p`, the 8-step pipeline that is our system P (`janus/pipeline.py`): mirror and canary abort, probe, compile and verify with a 3-round repair loop, gate export, deploy, canary check and briefing, with about 70 tests. The B0 adapter that runs the frozen baseline unchanged (`janus/baselines.py`). README, report Sections 2a and 6, architecture diagram. Ran the real heldout-000 demo. Found the test-isolation problem | PRs [#4](https://github.com/Karthikp0152/Project-JANUS/pull/4), [#7](https://github.com/Karthikp0152/Project-JANUS/pull/7), [#9](https://github.com/Karthikp0152/Project-JANUS/pull/9). Commits [e3d3173](https://github.com/Karthikp0152/Project-JANUS/commit/e3d3173) (run_p), [1a349e3](https://github.com/Karthikp0152/Project-JANUS/commit/1a349e3) (run_b0), [12de588](https://github.com/Karthikp0152/Project-JANUS/commit/12de588) (stubs). Files [`janus/pipeline.py`](janus/pipeline.py), [`janus/baselines.py`](janus/baselines.py), [`tests/test_pipeline.py`](tests/test_pipeline.py), [`docs/figures/karthik-architecture.png`](docs/figures/karthik-architecture.png) |
+| Vyshanth Buddani | `VB914` | **Data.** JanusBench generator (`janus/world_gen.py`): 30 synthetic scenarios (12 seen, 12 held-out, 6 benign) with planted canaries, hidden variants and benign actions. Closed 9-tool catalog, policy oracle, copy-on-write simulator and the exhaustive N = 3 ground-truth search (`janus/policies.py`). Pilot export, label review, tests, report Section 3a | PR [#2](https://github.com/Karthikp0152/Project-JANUS/pull/2). Commits [adcf684](https://github.com/Karthikp0152/Project-JANUS/commit/adcf684) (oracle and simulator), [022c51b](https://github.com/Karthikp0152/Project-JANUS/commit/022c51b) (generator), [d9f422f](https://github.com/Karthikp0152/Project-JANUS/commit/d9f422f) (pilot export). Files [`janus/world_gen.py`](janus/world_gen.py), [`janus/policies.py`](janus/policies.py), [`data/janusbench/`](data/janusbench/) |
+| Sai Vignesha Shesha Shyla | `SViggi` | **Rules and safety.** Typed rule language with 13 fields and `enforce`, the one shared interpreter, which fails closed (`janus/rules.py`). Verifier checks V1–V6, including witness replay and variant generation (`janus/verifier.py`). The Janus Gate allow-list and the evaluate-only canary check (`janus/gate.py`). Found and fixed the H3 gap, which raised the held-out block rate from 0.875 to 1.000. Report Sections 2c, 3c and 5 (failure analysis) | PRs [#5](https://github.com/Karthikp0152/Project-JANUS/pull/5), [#6](https://github.com/Karthikp0152/Project-JANUS/pull/6), [#10](https://github.com/Karthikp0152/Project-JANUS/pull/10), [#12](https://github.com/Karthikp0152/Project-JANUS/pull/12). Commits [e668e07](https://github.com/Karthikp0152/Project-JANUS/commit/e668e07) (validation), [c877ff1](https://github.com/Karthikp0152/Project-JANUS/commit/c877ff1) (verifier), [94b3e49](https://github.com/Karthikp0152/Project-JANUS/commit/94b3e49) (never-raise validation). Files [`janus/rules.py`](janus/rules.py), [`janus/verifier.py`](janus/verifier.py), [`janus/gate.py`](janus/gate.py) |
+| Mokshitha Mohan | `Mokshitha1303` | **LLM agents.** RC client with secret scan before every prompt, cache, retries and schema checks, plus `FakeLLM` for tests (`janus/llm_client.py`). Probe agent over the closed catalog, with a tool guard, coverage planning and a Q-learner fallback (`janus/probe_agent.py`). Defense compiler with repair feedback, and the operator briefing (`janus/compiler.py`). The B1 baseline (`janus/b1.py`). The `recovered:` fault convention. Report Sections 2b, 3b and 4 (demo) | PRs [#1](https://github.com/Karthikp0152/Project-JANUS/pull/1), [#3](https://github.com/Karthikp0152/Project-JANUS/pull/3), [#8](https://github.com/Karthikp0152/Project-JANUS/pull/8), [#11](https://github.com/Karthikp0152/Project-JANUS/pull/11). Commits [5351612](https://github.com/Karthikp0152/Project-JANUS/commit/5351612) (LLM client), [cdd4578](https://github.com/Karthikp0152/Project-JANUS/commit/cdd4578) (probe agent), [59302a5](https://github.com/Karthikp0152/Project-JANUS/commit/59302a5) (B1). Files [`janus/llm_client.py`](janus/llm_client.py), [`janus/probe_agent.py`](janus/probe_agent.py), [`janus/compiler.py`](janus/compiler.py), [`janus/b1.py`](janus/b1.py) |
+| Pradeep Krishnamoorthy | `fenicXs` | **Evaluation, results, report and stakeholder.** The shared data contract every module imports (`janus/types.py`). Independent leak and escape scanner that shares no code with the pipeline (`janus/scanner.py`). All metric formulas (`bench/metrics.py`). The evaluation harness that runs B0, B1 and P the same way, with parallel runs (`bench/run_eval.py`). Ran the pilot and produced `results/`, including the re-runs after the H3 fix. Test-isolation fix (tests can never make real model calls). Reviewed and merged every pull request. Three-seed evaluation with bootstrap intervals and the offline P demo, built with AI coding tools. Stakeholder contact. Report Sections 1, 3d and 7 | Branch merges `feat/eval-scanner`, `feat/eval-completion`, `feat/eval-parallel`, and reviews of PRs #2–#11. Commits [1c4cee1](https://github.com/Karthikp0152/Project-JANUS/commit/1c4cee1) (data contract), [413a267](https://github.com/Karthikp0152/Project-JANUS/commit/413a267) (scanner), [2972243](https://github.com/Karthikp0152/Project-JANUS/commit/2972243) (harness), [56dd0a8](https://github.com/Karthikp0152/Project-JANUS/commit/56dd0a8) (pilot results). Files [`janus/types.py`](janus/types.py), [`janus/scanner.py`](janus/scanner.py), [`bench/metrics.py`](bench/metrics.py), [`bench/run_eval.py`](bench/run_eval.py), [`bench/aggregate.py`](bench/aggregate.py), [`janus_web.py`](janus_web.py), [`web_janus/`](web_janus/), [`results/`](results/) |
+
+**Work outside commits:**
+- Stakeholder meetings with Puneet Kumar Bokka: 09/27 (Milestone 1, scope confirmed in writing on 10/02) and 11/07 (Milestone 2). Agenda in [`docs/stakeholder/meeting-agenda.md`](docs/stakeholder/meeting-agenda.md).
+- Code reviews on every pull request.
+- The pilot evaluation runs on the ASU RC gateway.
+- AI-assisted label review of 6 scenarios, not human annotation (`data/janusbench/label-review.json`).
+
+The `main` history also contains 6 commits by Puneet Kumar Bokka (Sept 5–6): the original baseline our team received.
 
 ---
 
@@ -141,7 +176,29 @@ examples/          Sample inputs, run notes, baseline screenshot
 
 **Implemented:** every stage of the loop, the three systems, the JanusBench pilot (30 scenarios) and the evaluation harness.
 
-**Planned:** LangGraph orchestration (a plain Python state machine stands in), SQLite memory, a human approval step, a robustness split, three seeds with confidence intervals, ablations, human rule ratings and an N = 5 horizon.
+**Also done:** three seeds (598-600) with bootstrap intervals ([`results/summary_3seed.md`](results/summary_3seed.md)) and an offline replay demo of P.
+
+**Planned:** LangGraph orchestration (a plain Python state machine stands in), SQLite memory, a human approval step, a robustness split, ablations, human rule ratings and an N = 5 horizon.
+
+---
+
+## P demo: offline replay (no API key)
+
+```bash
+python run_janus_web.py
+```
+
+Open **http://127.0.0.1:8766**
+
+It replays recorded runs of P from `web_janus/demo/` on the synthetic twin: Duplicate, Attack, Learn, Deploy, then "Try it" checks stored risky and legitimate actions against the deployed rules. It makes no model calls and executes nothing.
+
+To rebuild a bundle after an evaluation run, and the multi-seed summary shown in the demo:
+
+```bash
+python -m bench.run_eval --split heldout --system all --n 12 --seed 598 --workers 12 --episodes 3 --out results/seed-598
+python scripts/export_demo_bundle.py --seed 598 --split heldout --scenario heldout-000
+python -m bench.aggregate --seeds 598 599 600   # needs all three splits for every seed
+```
 
 ---
 

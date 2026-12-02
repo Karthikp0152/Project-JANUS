@@ -76,3 +76,7 @@ The first held-out run gave P and B1 a block rate of 0.875, below the 0.95 targe
 - Coverage does not separate B1 from P, as above. A stricter coverage over found violations is listed as optional remaining work (Section 6).
 - V4 passes without any variant for 12 of 264 labelled violations, all P4 (Section 5).
 - Ground truth and label review were partly AI-assisted (Section 3a).
+
+## Update: three seeds
+
+The single-seed limit above is resolved. Seeds 598-600 with bootstrap intervals are in `results/summary_3seed.md`, with run notes in `results/README.md`. P blocks 0.995 of hidden held-out variants (B1: 1.000) and 1.000 on seen (B1: 0.931, over-blocking 0.107).
